@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Portal — Kalakayak Coffee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="kalakayak.css" />
+    <style>
+      .admin-page-body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .admin-page-main {
+        flex: 1;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--green-dark);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        text-decoration: none;
+        margin-bottom: 18px;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body class="admin-page-body">
+    <header class="navbar" id="mainNav">
+      <a class="navbar-brand" href="kalakayak.html">
+        <div class="brand-icon">☕</div>
+        KALAKAYAK COFFEE
+      </a>
+      <nav>
+        <a href="kalakayak.html">Home</a>
+        <a href="kalakayak.html#menu">Menu</a>
+        <a href="kalakayak.html#about">About Us</a>
+        <a href="kalakayak.html#contact">Contact</a>
+        <a href="kalakayak.html#order">Order Now</a>
+        <a href="employee-portal.html" class="active">Employee Portal</a>
+      </nav>
+    </header>
+
+    <main class="admin-page-main">
+      <section id="admin" class="admin-section">
+        <div class="admin-shell">
+          <a class="back-link" href="kalakayak.html"
+            >&larr; Return to website</a
+          >
+          <div class="admin-heading">
+            <span class="eyebrow">Staff access</span>
+            <h1>Employee Portal</h1>
+            <p>
+              Sign in as a barista or manager to preview role-specific tools.
+            </p>
+          </div>
+          <form
+            id="staffLoginForm"
+            class="admin-card"
+            onsubmit="return staffLogin(event);"
+          >
+            <h2>Employee Login</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="employeeFirstName">First Name</label>
+                <input
+                  id="employeeFirstName"
+                  name="employee_first_name"
+                  type="text"
+                  autocomplete="given-name"
+                  required
+                  placeholder="Enter first name"
+                />
+              </div>
+              <div class="form-group">
+                <label for="employeeLastName">Last Name</label>
+                <input
+                  id="employeeLastName"
+                  name="employee_last_name"
+                  type="text"
+                  autocomplete="family-name"
+                  required
+                  placeholder="Enter last name"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="employeeId">Employee ID</label>
+              <input
+                id="employeeId"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{9}"
+                maxlength="9"
+                autocomplete="off"
+                required
+                placeholder="012588821"
+              />
+            </div>
+            <div class="form-group">
+              <label for="employeePassword">Password</label>
+              <input
+                id="employeePassword"
+                type="password"
+                required
+                placeholder="Enter password"
+              />
+            </div>
+            <div class="form-group">
+              <label for="employeeRole">Account</label>
+              <select id="employeeRole" required>
+                <option value="">Choose account type...</option>
+                <option value="barista">Barista</option>
+                <option value="manager">Manager</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-green">Log In</button>
+            <button
+              type="button"
+              class="text-button"
+              onclick="window.location.href = 'kalakayak.html'"
+            >
+              Return to website
+            </button>
+          </form>
+          <div id="staffDashboard" class="admin-card" hidden>
+            <div class="dashboard-top">
+              <div>
+                <span class="eyebrow" id="staffRoleLabel">Staff dashboard</span>
+                <h2 id="staffWelcome">Welcome</h2>
+              </div>
+              <button type="button" class="text-button" onclick="staffLogout()">
+                Log out
+              </button>
+            </div>
+            <div id="baristaTools" hidden>
+              <h3>Barista Tools</h3>
+              <div class="admin-stats" id="baristaStats"></div>
+              <h4>Order History &amp; Tracking</h4>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Items</th>
+                      <th>Total</th>
+                      <th>Expires</th>
+                      <th>Status</th>
+                      <th>Update</th>
+                    </tr>
+                  </thead>
+                  <tbody id="baristaOrders"></tbody>
+                </table>
+              </div>
+              <button
+                type="button"
+                class="btn-add-inline"
+                onclick="printReceipts()"
+              >
+                Print Order Receipts
+              </button>
+            </div>
+            <div id="managerTools" hidden>
+              <h3>Manager Tools</h3>
+              <div class="admin-stats" id="managerStats"></div>
+              <h4>Product Inventory</h4>
+              <form
+                id="productEditor"
+                class="product-editor"
+                onsubmit="return saveProduct(event);"
+              >
+                <input id="editProductIndex" type="hidden" value="" />
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="productName">Product name</label
+                    ><input id="productName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="productPrice">Price (₱)</label
+                    ><input id="productPrice" type="number" min="1" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="productDescription">Description</label
+                  ><textarea
+                    id="productDescription"
+                    rows="2"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn-add-inline">
+                  Save / Add Product
+                </button>
+                <button
+                  type="button"
+                  class="text-button"
+                  onclick="resetProductEditor()"
+                >
+                  Clear
+                </button>
+              </form>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Price</th>
+                      <th>Description</th>
+                      <th>Availability</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="managerProducts"></tbody>
+                </table>
+              </div>
+              <h4>Order History, Payments &amp; Profits</h4>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Payment</th>
+                      <th>Subtotal</th>
+                      <th>Discount</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="managerOrders"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Kalakayak Coffee. All rights reserved.</p>
+        <p>Ride the Wave, Sip the Moment.</p>
+      </div>
+    </footer>
+
+    <script>
+      const money = (amount) => Number(amount || 0).toFixed(2);
+      let orders = JSON.parse(localStorage.getItem("kalakayakOrders") || "[]");
+      let products = JSON.parse(
+        localStorage.getItem("kalakayakProducts") || "null",
+      ) || [
+        {
+          name: "Americano",
+          price: 130,
+          description: "Bold espresso with water.",
+          available: true,
+        },
+        {
+          name: "Cafe Latte",
+          price: 130,
+          description: "Espresso blended with steamed milk.",
+          available: true,
+        },
+        {
+          name: "Bombon",
+          price: 130,
+          description: "Espresso with sweet condensed milk.",
+          available: true,
+        },
+        {
+          name: "Cafe Mocha",
+          price: 130,
+          description: "Chocolate, espresso, and milk.",
+          available: true,
+        },
+        {
+          name: "Spanish Latte",
+          price: 140,
+          description: "Espresso with creamy sweet milk.",
+          available: true,
+        },
+        {
+          name: "French Vanilla",
+          price: 140,
+          description: "Vanilla-flavored coffee.",
+          available: true,
+        },
+        {
+          name: "Salted Caramel",
+          price: 140,
+          description: "Coffee with salted caramel.",
+          available: true,
+        },
+        {
+          name: "Thai Coffee",
+          price: 160,
+          description: "Rich Thai-style coffee.",
+          available: true,
+        },
+        {
+          name: "Viet Coffee",
+          price: 140,
+          description: "Strong Vietnamese-style coffee.",
+          available: true,
+        },
+        {
+          name: "Earl Grey Latte",
+          price: 140,
+          description: "Earl Grey tea with milk.",
+          available: true,
+        },
+        {
+          name: "Thai Red Tea",
+          price: 140,
+          description: "Sweet Thai red tea.",
+          available: true,
+        },
+        {
+          name: "Iced Cappuccino",
+          price: 155,
+          description: "Chilled espresso and milk foam.",
+          available: true,
+        },
+        {
+          name: "Greek Frappe",
+          price: 155,
+          description: "Blended iced coffee.",
+          available: true,
+        },
+        {
+          name: "Dalgona",
+          price: 155,
+          description: "Whipped coffee over milk.",
+          available: true,
+        },
+        {
+          name: "Milk Tea",
+          price: 155,
+          description: "Tea with milk.",
+          available: true,
+        },
+        {
+          name: "Strawberry Green Tea",
+          price: 155,
+          description: "Green tea with strawberry.",
+          available: true,
+        },
+        {
+          name: "Thai Iced Tea",
+          price: 155,
+          description: "Thai tea served over ice.",
+          available: true,
+        },
+        {
+          name: "Passionfruit Green Tea",
+          price: 155,
+          description: "Green tea with passionfruit.",
+          available: true,
+        },
+        {
+          name: "Fruit Soda",
+          price: 70,
+          description: "Refreshing fruit soda.",
+          available: true,
+        },
+        {
+          name: "Fruit Milk",
+          price: 100,
+          description: "Fruit-flavored milk.",
+          available: true,
+        },
+        {
+          name: "Earl Grey",
+          price: 120,
+          description: "Classic Earl Grey tea.",
+          available: true,
+        },
+        {
+          name: "Thai Pink",
+          price: 100,
+          description: "Sweet Thai pink milk.",
+          available: true,
+        },
+        {
+          name: "Cream Soda Milk",
+          price: 100,
+          description: "Cream soda-inspired milk drink.",
+          available: true,
+        },
+        {
+          name: "Chocolate Milk",
+          price: 120,
+          description: "Chocolate milk.",
+          available: true,
+        },
+      ];
+      let currentStaff = null;
+      const persistOrders = () =>
+        localStorage.setItem("kalakayakOrders", JSON.stringify(orders));
+      const persistProducts = () =>
+        localStorage.setItem("kalakayakProducts", JSON.stringify(products));
+
+      function expireOldOrders() {
+        const now = Date.now();
+        orders.forEach((order) => {
+          if (
+            order.status !== "Fulfilled" &&
+            order.status !== "Expired" &&
+            new Date(order.expiresAt).getTime() < now
+          )
+            order.status = "Expired";
+        });
+        persistOrders();
+      }
+      function staffLogin(event) {
+        event.preventDefault();
+        const firstName = document
+          .getElementById("employeeFirstName")
+          .value.trim();
+        const lastName = document
+          .getElementById("employeeLastName")
+          .value.trim();
+        const name = `${firstName} ${lastName}`.trim();
+        const id = document.getElementById("employeeId").value.trim();
+        const password = document.getElementById("employeePassword").value;
+        const role = document.getElementById("employeeRole").value;
+        const valid =
+          /^\d{9}$/.test(id) &&
+          password.length > 0 &&
+          (role === "barista" || role === "manager");
+        if (!valid) {
+          alert(
+            "Please enter a valid 9-digit employee ID, password, and account type.",
+          );
+          return false;
+        }
+        currentStaff = { name, id, role };
+        document.getElementById("staffLoginForm").hidden = true;
+        document.getElementById("staffDashboard").hidden = false;
+        document.getElementById("staffWelcome").textContent =
+          "Welcome, " + name;
+        document.getElementById("staffRoleLabel").textContent =
+          role === "manager" ? "Manager account" : "Barista account";
+        document.getElementById("baristaTools").hidden = role !== "barista";
+        document.getElementById("managerTools").hidden = role !== "manager";
+        refreshStaffTables();
+        return false;
+      }
+      function staffLogout() {
+        currentStaff = null;
+        document.getElementById("staffDashboard").hidden = true;
+        document.getElementById("staffLoginForm").hidden = false;
+        document.getElementById("staffLoginForm").reset();
+      }
+      function refreshStaffTables() {
+        expireOldOrders();
+        const baristaBody = document.getElementById("baristaOrders");
+        const managerBody = document.getElementById("managerOrders");
+        const productBody = document.getElementById("managerProducts");
+        if (!baristaBody || !managerBody || !productBody) return;
+        baristaBody.innerHTML = "";
+        managerBody.innerHTML = "";
+        productBody.innerHTML = "";
+        orders.forEach((order) => {
+          const itemText = order.items
+            .map((i) => `${i.qty}× ${i.name}`)
+            .join(", ");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${escapeHTML(order.id)}</td><td>${escapeHTML(order.name)}</td><td>${escapeHTML(itemText)}</td><td>₱${money(order.total)}</td><td>${new Date(order.expiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td><td>${escapeHTML(order.status)}</td><td><select aria-label="Update status for ${escapeHTML(order.id)}" onchange="updateOrderStatus('${order.id}',this.value)"><option ${order.status === "Received" ? "selected" : ""}>Received</option><option ${order.status === "Preparing" ? "selected" : ""}>Preparing</option><option ${order.status === "Ready for pickup" ? "selected" : ""}>Ready for pickup</option><option ${order.status === "Fulfilled" ? "selected" : ""}>Fulfilled</option><option ${order.status === "Expired" ? "selected" : ""} disabled>Expired</option></select></td>`;
+          baristaBody.appendChild(tr);
+          const m = document.createElement("tr");
+          m.innerHTML = `<td>${escapeHTML(order.id)}</td><td>${escapeHTML(order.name)}</td><td>${escapeHTML(order.paymentMethod)}</td><td>₱${money(order.subtotal)}</td><td>₱${money(order.discount)}</td><td>₱${money(order.total)}</td><td>${escapeHTML(order.status)}</td>`;
+          managerBody.appendChild(m);
+        });
+        products.forEach((p, index) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${escapeHTML(p.name)}</td><td>₱${money(p.price)}</td><td>${escapeHTML(p.description)}</td><td>${p.available ? "In stock" : "Out of stock"}</td><td><button type="button" class="small-action" onclick="editProduct(${index})">Edit</button> <button type="button" class="small-action" onclick="toggleStock(${index})">${p.available ? "Mark out" : "Restock"}</button></td>`;
+          productBody.appendChild(tr);
+        });
+        const gross = orders
+          .filter((o) => o.status !== "Expired")
+          .reduce((sum, o) => sum + Number(o.total || 0), 0);
+        const count = orders.length;
+        const baristaStats = document.getElementById("baristaStats");
+        const managerStats = document.getElementById("managerStats");
+        if (baristaStats)
+          baristaStats.innerHTML = `<div><strong>${count}</strong><span>Total orders</span></div><div><strong>${orders.filter((o) => o.status === "Ready for pickup").length}</strong><span>Ready for pickup</span></div><div><strong>${orders.filter((o) => o.status === "Expired").length}</strong><span>Expired today</span></div>`;
+        if (managerStats)
+          managerStats.innerHTML = `<div><strong>${count}</strong><span>Total orders</span></div><div><strong>₱${money(gross)}</strong><span>Recorded sales</span></div><div><strong>${orders.filter((o) => o.paymentStatus !== "Pay at pickup").length}</strong><span>Online payments</span></div>`;
+      }
+      function updateOrderStatus(id, status) {
+        if (!currentStaff || currentStaff.role !== "barista")
+          return alert("Barista access only.");
+        const order = orders.find((o) => o.id === id);
+        if (!order) return;
+        if (order.status === "Expired") return alert("This order has expired.");
+        order.status = status;
+        persistOrders();
+        refreshStaffTables();
+      }
+      function printReceipts() {
+        if (!currentStaff || currentStaff.role !== "barista")
+          return alert("Barista access only.");
+        const rows = orders
+          .map(
+            (o) =>
+              `<section><h3>Kalakayak Coffee — Receipt</h3><p>Order: ${escapeHTML(o.id)}</p><p>Customer: ${escapeHTML(o.name)}</p><p>${o.items.map((i) => `${i.qty}× ${escapeHTML(i.name)} — ₱${money(i.price * i.qty)}`).join("<br>")}</p><p>Subtotal: ₱${money(o.subtotal)} | Discount: ₱${money(o.discount)} | Total: ₱${money(o.total)}</p><p>Status: ${escapeHTML(o.status)} | Pickup: ${escapeHTML(o.pickupTime)}</p><hr></section>`,
+          )
+          .join("");
+        const win = window.open("", "_blank", "width=700,height=700");
+        if (!win) return alert("Please allow pop-ups to print receipts.");
+        win.document.write(
+          `<html><head><title>Kalakayak Receipts</title><style>body{font-family:Arial;padding:24px}section{border-bottom:1px dashed #777;padding:12px 0}</style></head><body>${rows || "<p>No orders to print.</p>"}<script>window.onload=()=>window.print()<\/script></body></html>`,
+        );
+        win.document.close();
+      }
+      function saveProduct(event) {
+        event.preventDefault();
+        if (!currentStaff || currentStaff.role !== "manager")
+          return (alert("Manager access only."), false);
+        const index = document.getElementById("editProductIndex").value;
+        const item = {
+          name: document.getElementById("productName").value.trim(),
+          price: Number(document.getElementById("productPrice").value),
+          description: document
+            .getElementById("productDescription")
+            .value.trim(),
+          available: true,
+        };
+        if (index === "") products.push(item);
+        else {
+          item.available = products[Number(index)].available;
+          products[Number(index)] = item;
+        }
+        persistProducts();
+        resetProductEditor();
+        refreshStaffTables();
+        alert("Product saved and updated in the order selector.");
+        return false;
+      }
+      function editProduct(index) {
+        if (!currentStaff || currentStaff.role !== "manager")
+          return alert("Manager access only.");
+        const p = products[index];
+        document.getElementById("editProductIndex").value = index;
+        document.getElementById("productName").value = p.name;
+        document.getElementById("productPrice").value = p.price;
+        document.getElementById("productDescription").value = p.description;
+      }
+      function resetProductEditor() {
+        document.getElementById("productEditor").reset();
+        document.getElementById("editProductIndex").value = "";
+      }
+      function toggleStock(index) {
+        if (!currentStaff || currentStaff.role !== "manager")
+          return alert("Manager access only.");
+        products[index].available = !products[index].available;
+        persistProducts();
+        refreshStaffTables();
+      }
+      function escapeHTML(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        expireOldOrders();
+        refreshStaffTables();
+      });
+    </script>
+  </body>
+</html>

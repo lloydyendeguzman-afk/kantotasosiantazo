@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalakayak Coffee</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="kalakayak.css">
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    body.page-home-active {
+      background: #000;
+      color: white;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .navbar nav a.active {
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .navbar--hero nav a.active {
+      color: white;
+      opacity: 1;
+      font-weight: 600;
+    }
+
+    .btn-add-inline {
+      padding: 8px 18px;
+      background: var(--green-dark);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-add-inline:hover {
+      background: var(--green-mid);
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <header class="navbar" id="mainNav">
+    <a class="navbar-brand" href="#home" onclick="showPage('home')">
+      <div class="brand-icon">☕</div>
+      KALAKAYAK COFFEE
+    </a>
+    <nav>
+      <a href="#home" id="nav-home">Home</a>
+      <a href="#menu" id="nav-menu">Menu</a>
+      <a href="#about" id="nav-about">About Us</a>
+      <a href="#contact" id="nav-contact">Contact</a>
+      <a href="#order">Order Now</a>
+      <a href="employee-portal.html">Employee Portal</a>
+    </nav>
+  </header>
+
+
+  <!-- HOME page -->
+  <div class="home" id="home">
+    <section class="landing">
+      <div class="landing-bg"></div>
+      <div class="landing-overlay"></div>
+      <div class="landing-content">
+        <div class="hero-medallion">☕</div>
+        <p class="hero-eyebrow">Born in Siargao &nbsp;·&nbsp; Brewed in QC</p>
+        <h1 class="hero-h1">
+          Ride the Wave,<br>
+          <span class="accent">Sip the Moment</span>
+        </h1>
+        <p class="hero-sub">Island-inspired coffee crafted with love. From the shores of Siargao to the heart of Quezon
+          City — every cup tells a story.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn-primary-hero" onclick="showPage('menu')">Explore Menu</a>
+          <a href="#order" class="btn-outline" onclick="showPage('order')">Order Online</a>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        SCROLL
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- menu page -->
+  <div class="menu" id="menu">
+    <div class="menu-hero">
+      <span class="eyebrow">What we brew</span>
+      <h1>Our Menu</h1>
+      <p>Freshly brewed drinks made for your daily slowdown. Order ahead or drop by our QC café.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="filterMenu('all',this)">All</button>
+      <button class="tab" onclick="filterMenu('espresso',this)">Espresso Drinks</button>
+      <button class="tab" onclick="filterMenu('cold',this)">Cold Drinks</button>
+      <button class="tab" onclick="filterMenu('non-coffee',this)">Non-Coffee</button>
+    </div>
+
+    <div class="menu-section">
+
+      <div id="menu-espresso">
+        <p class="section-label">Espresso Drinks</p>
+        <div class="menu-grid">
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://images.pexels.com/photos/25482738/pexels-photo-25482738.jpeg"
+              alt="Americano">
+            <div class="card-body">
+              <span class="card-tag">Bestseller</span>
+              <h3>Americano</h3>
+              <p>Clean and crisp double-shot espresso topped with hot water</p>
+              <div class="card-footer"><span class="price">₱130</span><button class="add-btn"
+                  onclick="addToCart('Americano')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://images.pexels.com/photos/35549066/pexels-photo-35549066.jpeg"
+              alt="Cafe Latte">
+            <div class="card-body">
+              <h3>Cafe Latte</h3>
+              <p>Silky steamed milk poured over rich espresso for a mellow, creamy sip</p>
+              <div class="card-footer"><span class="price">₱130</span><button class="add-btn"
+                  onclick="addToCart('Cafe Latte')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://suddencoffee.com/wp-content/uploads/2024/11/third-layer-cafe-bombon-1024x585.jpg"
+              alt="Bombon">
+            <div class="card-body">
+              <span class="card-tag">House Special</span>
+              <h3>Bombon</h3>
+              <p>Espresso layered over sweetened condensed milk for a bold, dessert-like finish</p>
+              <div class="card-footer"><span class="price">₱130</span><button class="add-btn"
+                  onclick="addToCart('Bombon')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://images.pexels.com/photos/28869124/pexels-photo-28869124.jpeg"
+              alt="Cafe Mocha">
+            <div class="card-body">
+              <h3>Cafe Mocha</h3>
+              <p>Espresso and steamed milk swirled with rich chocolate for a comforting treat</p>
+              <div class="card-footer"><span class="price">₱130</span><button class="add-btn"
+                  onclick="addToCart('Cafe Mocha')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://tse4.mm.bing.net/th/id/OIP._N6aX-J40y3id-V3V6CQxgHaJ7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+              alt="Spanish Latte">
+            <div class="card-body">
+              <span class="card-tag">Popular</span>
+              <h3>Spanish Latte</h3>
+              <p>Espresso blended with condensed and evaporated milk for a sweet, creamy classic</p>
+              <div class="card-footer"><span class="price">₱140</span><button class="add-btn"
+                  onclick="addToCart('Spanish Latte')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://tse1.explicit.bing.net/th/id/OIP.VoFqd_akygK-gtVeu21_owHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+              alt="French Vanilla">
+            <div class="card-body">
+              <h3>French Vanilla</h3>
+              <p>Espresso rounded out with smooth vanilla notes and steamed milk</p>
+              <div class="card-footer"><span class="price">₱140</span><button class="add-btn"
+                  onclick="addToCart('French Vanilla')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://images.pexels.com/photos/5567613/pexels-photo-5567613.jpeg"
+              alt="Salted Caramel">
+            <div class="card-body">
+              <h3>Salted Caramel</h3>
+              <p>Buttery caramel and a hint of sea salt balance this creamy espresso drink</p>
+              <div class="card-footer"><span class="price">₱140</span><button class="add-btn"
+                  onclick="addToCart('Salted Caramel')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://images.pexels.com/photos/32957616/pexels-photo-32957616.jpeg"
+              alt="Thai Coffee">
+            <div class="card-body">
+              <span class="card-tag">Bestseller</span>
+              <h3>Thai Coffee</h3>
+              <p>Robust coffee sweetened with condensed milk, spiced for a bold Thai-style kick</p>
+              <div class="card-footer"><span class="price">₱160</span><button class="add-btn"
+                  onclick="addToCart('Thai Coffee')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://images.pexels.com/photos/36995587/pexels-photo-36995587.jpeg"
+              alt="Viet Coffee">
+            <div class="card-body">
+              <h3>Viet Coffee</h3>
+              <p>Dark-roast drip coffee sweetened with condensed milk, Vietnamese style</p>
+              <div class="card-footer"><span class="price">₱140</span><button class="add-btn"
+                  onclick="addToCart('Viet Coffee')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://images.pexels.com/photos/17486823/pexels-photo-17486823.jpeg"
+              alt="Earl Grey Latte">
+            <div class="card-body">
+              <h3>Earl Grey Latte</h3>
+              <p>Fragrant Earl Grey tea steamed with milk for a floral, citrusy warmth</p>
+              <div class="card-footer"><span class="price">₱140</span><button class="add-btn"
+                  onclick="addToCart('Earl Grey Latte')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="espresso">
+            <img class="card-img"
+              src="https://images.pexels.com/photos/38030756/pexels-photo-38030756.jpeg"
+              alt="Thai Red Tea">
+            <div class="card-body">
+              <h3>Thai Red Tea</h3>
+              <p>Bold spiced red tea sweetened and creamed for a vibrant, refreshing sip</p>
+              <div class="card-footer"><span class="price">₱140</span><button class="add-btn"
+                  onclick="addToCart('Thai Red Tea')">+</button></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div id="menu-cold">
+        <p class="section-label">Cold Drinks</p>
+        <div class="menu-grid">
+
+          <div class="menu-card" data-cat="cold">
+            <img class="card-img" src="https://howdykitchen.com/wp-content/uploads/2024/07/Iced-Cappuccino-772x1024.jpg" alt="Iced Cappuccino">
+            <div class="card-body">
+              <h3>Iced Cappuccino</h3>
+              <p>One of Olivia Cameron's go-to drinks</p>
+              <div class="card-footer"><span class="price">₱155</span><button class="add-btn" onclick="addToCart('Iced Cappuccino')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="cold">
+            <img class="card-img" src="https://www.mygingergarlickitchen.com/wp-content/uploads/2024/07/greek-frappe-2.jpg" alt="Greek Frappe">
+            <div class="card-body">
+              <h3>Greek Frappe</h3>
+              <p> Shaken instant coffee with thick foam served over ice.</p>
+              <div class="card-footer"><span class="price">₱155</span><button class="add-btn" onclick="addToCart('Greek Frappe')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="cold">
+            <img class="card-img" src="https://tse4.mm.bing.net/th/id/OIP.d6S6LR9TJh-mt_LMTunJ8AHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dalgona">
+            <div class="card-body">
+              <h3>Dalgona</h3>
+              <p>Sweet, whipped coffee foam served over cold milk.</p>
+              <div class="card-footer"><span class="price">₱155</span><button class="add-btn" onclick="addToCart('Dalgona')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="cold">
+            <img class="card-img" src="https://tse4.mm.bing.net/th/id/OIP.-3aWIX7nQX-H3nR-jr0B8AHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Milk Tea">
+            <div class="card-body">
+              <h3>Milk Tea</h3>
+              <p> Brewed tea mixed with milk and toppings.</p>
+              <div class="card-footer"><span class="price">₱155</span><button class="add-btn" onclick="addToCart('Milk Tea')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="cold">
+            <img class="card-img" src="https://thebalancednutritionist.com/wp-content/uploads/2023/04/Strawberry-Green-Tea-1067x1600.jpg" alt="Strawberry Green Tea">
+            <div class="card-body">
+              <h3>Strawberry Green Tea</h3>
+              <p>Crisp green tea infused with sweet, juicy strawberry flavor.</p>
+              <div class="card-footer"><span class="price">₱155</span><button class="add-btn" onclick="addToCart('Strawberry Green Tea')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="cold">
+            <img class="card-img" src="https://images.pexels.com/photos/11009226/pexels-photo-11009226.jpeg" alt="Thai Iced Tea">
+            <div class="card-body">
+              <h3>Thai Iced Tea</h3>
+              <p>Sweet, spiced black tea topped with creamy milk.</p>
+              <div class="card-footer"><span class="price">₱155</span><button class="add-btn" onclick="addToCart('Thai Iced Tea')">+</button></div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="cold">
+            <img class="card-img" src="https://images.pexels.com/photos/9186767/pexels-photo-9186767.jpeg" alt="Passionfruit Green Tea">
+            <div class="card-body">
+              <h3>Passionfruit Green Tea</h3>
+              <p>Crisp green tea infused with tangy, tropical passionfruit flavor.</p>
+              <div class="card-footer"><span class="price">₱155</span>
+                <button class="add-btn" onclick="addToCart('Passionfruit Green Tea')">+</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu-non-coffee">
+        <p class="section-label">Non-Coffee</p>
+        <div class="menu-grid">
+          <div class="menu-card" data-cat="non-coffee">
+            <img class="card-img" src="https://images.pexels.com/photos/9009819/pexels-photo-9009819.jpeg?auto=compress&w=400" alt="Fruit Soda">
+            <div class="card-body">
+              <h3>Fruit Soda</h3>
+              <p>Cold refreshing soda with fruit extract</p>
+              <div class="card-footer"><span class="price">₱70</span><button class="add-btn"
+                  onclick="addToCart('Fruit Soda')">+</button></div>
+            </div>
+          </div>
+          <div class="menu-card" data-cat="non-coffee">
+            <img class="card-img" src="https://images.pexels.com/photos/26246070/pexels-photo-26246070.jpeg?auto=compress&w=400" alt="Fruit Milk">
+            <div class="card-body">
+              <h3>Fruit Milk</h3>
+              <p>Sweet, seasonal berries blended with sweet, creamy milk</p>
+              <div class="card-footer"><span class="price">₱100</span><button class="add-btn"
+                  onclick="addToCart('Fruit Milk')">+</button></div>
+            </div>
+          </div>
+          <div class="menu-card" data-cat="non-coffee">
+            <img class="card-img" src="https://images.pexels.com/photos/31236077/pexels-photo-31236077.jpeg?auto=compress&w=400" alt="Earl Grey">
+            <div class="card-body">
+              <h3>Earl Grey</h3>
+              <p>Black tea blend infused with bergamot orange</p>
+              <div class="card-footer"><span class="price">₱120</span><button class="add-btn"
+                  onclick="addToCart('Earl Grey')">+</button></div>
+            </div>
+          </div>
+          <div class="menu-card" data-cat="non-coffee">
+            <img class="card-img" src="https://images.unsplash.com/photo-1744144497239-87dd0aa0a76c?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?auto=compress&w=400" alt="Thai Pink">
+            <div class="card-body">
+              <h3>Thai Pink</h3>
+              <p>Also known as Nom Yen, a vibrant drink mixed with aromatic fruit syrup</p>
+              <div class="card-footer"><span class="price">₱100</span><button class="add-btn"
+                  onclick="addToCart('Thai Pink')">+</button></div>
+            </div>
+          </div>
+          <div class="menu-card" data-cat="non-coffee">
+            <img class="card-img" src="https://images.pexels.com/photos/33039199/pexels-photo-33039199.jpeg?auto=compress&w=400" alt="Cream Soda Milk">
+            <div class="card-body">
+              <h3>Cream Soda Milk</h3>
+              <p>Fizzy fruit flavoursoda topped with ice cream</p>
+              <div class="card-footer"><span class="price">₱100</span><button class="add-btn"
+                  onclick="addToCart('Cream Soda Milk')">+</button></div>
+            </div>
+          </div>
+          <div class="menu-card" data-cat="non-coffee">
+            <img class="card-img" src="https://images.pexels.com/photos/36939724/pexels-photo-36939724.jpeg?auto=compress&w=400" alt="Chocolate Milk">
+            <div class="card-body">
+              <h3>Chocolate Milk</h3>
+              <p>The delectable taste of chocolate made creamier with milk</p>
+              <div class="card-footer"><span class="price">₱120</span><button class="add-btn"
+                  onclick="addToCart('Chocolate Milk')">+</button></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="toast" id="toast"></div>
+
+    </div>
+
+
+    <!-- order page-->
+    <div class="order" id="order">
+      <section class="order-section">
+
+
+        <div class="order-left">
+          <div>
+            <span class="eyebrow">Skip the Queue</span>
+            <h1>Order Online</h1>
+          </div>
+          <p>Place your order ahead of time and pick it up fresh at our Quezon City café. No waiting, just vibes.</p>
+
+          <div class="hero-img-wrap">
+            <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg" alt="Barista at work">
+            <div class="img-badge">
+              <div class="badge-label">Ready in</div>
+              <div class="badge-time">15–20 minutes</div>
+            </div>
+          </div>
+
+          <div class="feature-cards">
+            <div class="feat-card">
+              <div class="feat-icon">⏱️</div>
+              <strong>Quick Pickup</strong>
+              <span>15–20 min ready time</span>
+            </div>
+            <div class="feat-card">
+              <div class="feat-icon">📍</div>
+              <strong>QC Location</strong>
+              <span>Quezon City, Metro Manila</span>
+            </div>
+            <div class="feat-card">
+              <div class="feat-icon">📞</div>
+              <strong>Call Us</strong>
+              <span>+63 917 123 4567</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- form -->
+        <form class="order-card" id="orderForm" action="security.php" method="POST" onsubmit="return confirmOrder(event)">
+          <input type="hidden" name="cart_data" id="cartDataInput">
+          <h2>Place Your Order</h2>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name <span class="req">*</span></label>
+              <input id="firstName" name="first_name" type="text" placeholder="Juan" autocomplete="given-name" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name <span class="req">*</span></label>
+              <input id="lastName" name="last_name" type="text" placeholder="dela Cruz" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="+63 9XX XXX XXXX" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input id="email" name="email" type="email" placeholder="juan@email.com" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="form-row" style="grid-template-columns:1fr; margin-bottom:14px;">
+            <div class="form-group">
+              <label>Select Item <span class="req">*</span></label>
+              <select id="drink" name="product" required>
+                <option value="">Choose a drink...</option>
+                <option value="Americano|130">Americano — ₱130</option>
+                <option value="Cafe Latte|130">Latte — ₱130</option>
+                <option value="Bombon|130">Bombon — ₱130</option>
+                <option value="Cafe Mocha|130">Cafe Mocha — ₱130</option>
+                <option value="Spanish Latte|140">Spanish Latte — ₱140</option>
+                <option value="French Vanilla|140">French Vanilla — ₱140</option>
+                <option value="Salted Caramel|140">Salted Caramel — ₱140</option>
+                <option value="Thai Coffee|160">Thai Coffee — ₱160</option>
+                <option value="Viet Coffee|140">Viet Coffee — ₱140</option>
+                <option value="Earl Grey Latte|140">Earl Grey Latte — ₱140</option>
+                <option value="Thai Red Tea|140">Thai Red Tea — ₱140</option>
+                <option value="Iced Cappuccino|155">Iced Cappuccino — ₱155</option>
+                <option value="Greek Frappe|155">Greek Frappe — ₱155</option>
+                <option value="Dalgona|155">Dalgona — ₱155</option>
+                <option value="Milk Tea|155">Milk Tea — ₱155</option>
+                <option value="Strawberry Green Tea|155">Strawberry Green Tea — ₱155</option>
+                <option value="Thai Iced Tea|155">Thai Iced Tea — ₱155</option>
+                <option value="Passionfruit Green Tea|155">Passionfruit Green Tea — ₱155</option>
+                <option value="Fruit Soda|70">Fruit Soda — ₱70</option>
+                <option value="Fruit Milk|100">Fruit Milk — ₱100</option>
+                <option value="Earl Grey|120">Earl Grey — ₱120</option>
+                <option value="Thai Pink|100">Thai Pink — ₱100</option>
+                <option value="Cream Soda Milk|100">Cream Soda Milk — ₱100</option>
+                <option value="Chocolate Milk|120">Chocolate Milk — ₱120</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:14px;">
+            <div class="form-group">
+              <label>Quantity <span class="req">*</span></label>
+              <input id="qty" name="quantity" type="number" value="1" min="1" max="10" required>
+            </div>
+            <div class="form-group">
+              <label>Pickup Time <span class="req">*</span></label>
+              <select id="pickupTime" name="pickup_time" required>
+                <option value="">Select time...</option>
+                <option value="8:00 am">8:00 AM</option>
+                <option value="8:30 am">8:30 AM</option>
+                <option value="9:00 am">9:00 AM</option>
+                <option value="9:30 am">9:30 AM</option>
+                <option value="10:00 am">10:00 AM</option>
+                <option value="10:30 am">10:30 AM</option>
+                <option value="11:00 am">11:00 AM</option>
+                <option value="11:30 am">11:30 AM</option>
+                <option value="12:00 pm">12:00 PM</option>
+                <option value="12:30 pm">12:30 PM</option>
+                <option value="1:00 pm">1:00 PM</option>
+                <option value="1:30 pm">1:30 PM</option>
+                <option value="2:00 pm">2:00 PM</option>
+                <option value="2:30 pm">2:30 PM</option>
+                <option value="3:00 pm">3:00 PM</option>
+                <option value="3:30 pm">3:30 PM</option>
+                <option value="4:00 pm">4:00 PM</option>
+                <option value="4:30 pm">4:30 PM</option>
+                <option value="5:00 pm">5:00 PM</option>
+                <option value="5:30 pm">5:30 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <button type="button" class="btn-add-inline" onclick="addDrink()">+ Add to Cart</button>
+          </div>
+
+          <ul id="list"></ul>
+          <div class="total-row" id="totalRow" style="display:none">Total: ₱<span id="total">0</span></div>
+
+          <div class="form-row" style="grid-template-columns:1fr; margin-bottom:14px;">
+            <div class="form-group">
+              <label>Special Notes <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+              <textarea id="notes" name="notes" placeholder="Any customizations? (e.g. less sugar, oat milk, extra shot…)"
+                maxlength="500"></textarea>
+            </div>
+          </div>
+
+          <div class="privacy-row">
+            <input type="checkbox" id="agree" required>
+            <label for="agree" style="font-weight:400;cursor:pointer;">
+              I agree to the <a href="#" onclick="openPolicy(); return false;">Privacy Policy</a>. Your personal
+              information will only be used to process your order.
+            </label>
+          </div>
+          <div class="privacy-row terms-row">
+            <input type="checkbox" id="termsAgree" required>
+            <label for="termsAgree" style="font-weight:400;cursor:pointer;">
+              I have read and agree to the <a href="#" onclick="openTerms(); return false;">Terms and Conditions</a>,
+              including the same-day pickup expiry policy.
+            </label>
+          </div>
+
+          <div class="payment-panel" id="paymentPanel" hidden>
+            <h3>Payment</h3>
+            <div class="form-group">
+              <label for="discountType">Discount (optional)</label>
+              <select id="discountType" name="discount_type" onchange="updateCheckoutTotal()">
+                <option value="none">Regular</option>
+                <option value="pwd">PWD — 20% off</option>
+                <option value="senior">Senior citizen — 20% off</option>
+              </select>
+            </div>
+            <div class="form-group" id="discountIdGroup" style="display:none;">
+              <label for="discountId">PWD / Senior ID number <span class="req">*</span></label>
+              <input id="discountId" name="discount_id" type="text" placeholder="ID number">
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Payment method <span class="req">*</span></label>
+              <select id="paymentMethod" name="payment_method" onchange="togglePaymentFields()" required>
+                <option value="">Choose payment method...</option>
+                <option value="gcash">GCash</option>
+                <option value="maya">Maya</option>
+                <option value="bank">Online banking (BDO, BPI, UnionBank, etc.)</option>
+                <option value="card">Credit / debit card</option>
+                <option value="cash">Cash — pay at pickup</option>
+              </select>
+              <small class="demo-hint">🧪 Sandbox mode: payments are simulated. No real money is ever charged.</small>
+            </div>
+            <div id="walletFields" class="form-group" hidden>
+              <label for="walletNumber">Mobile number linked to your e-wallet</label>
+              <input id="walletNumber" name="wallet_number" type="tel" inputmode="numeric" placeholder="09XX XXX XXXX">
+            </div>
+            <div id="bankFields" class="form-group" hidden>
+              <label for="bankName">Select your bank</label>
+              <select id="bankName" name="bank_name">
+                <option value="">Choose bank...</option>
+                <option>BDO Unibank</option>
+                <option>BPI</option>
+                <option>Metrobank</option>
+                <option>UnionBank</option>
+                <option>Landbank</option>
+                <option>Security Bank</option>
+                <option>PNB</option>
+                <option>RCBC</option>
+                <option>China Bank</option>
+                <option>GoTyme Bank</option>
+                <option>Maya Bank</option>
+              </select>
+            </div>
+            <div id="cardFields" class="form-group" hidden>
+              <label for="cardName">Name on card</label>
+              <input id="cardName" name="card_name" type="text" placeholder="Name on card" autocomplete="off">
+              <label for="cardNumber">Card number</label>
+              <input id="cardNumber" name="card_number" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="4242 4242 4242 4242">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cardExpiry">Expiry (MM/YY)</label>
+                  <input id="cardExpiry" name="card_expiry" autocomplete="off" inputmode="numeric" placeholder="12/30" maxlength="5">
+                </div>
+                <div class="form-group">
+                  <label for="cardCvv">CVV</label>
+                  <input id="cardCvv" type="password" autocomplete="off" inputmode="numeric" maxlength="4" placeholder="123">
+                </div>
+              </div>
+              <small class="demo-hint">Test cards: 4242 4242 4242 4242 (approved) · 4000 0000 0000 0002 (declined). Any future expiry, any CVV.</small>
+            </div>
+            <div class="checkout-total">
+              <span>Subtotal</span><strong>₱<span id="checkoutSubtotal">0.00</span></strong>
+            </div>
+            <div class="checkout-total">
+              <span>Discount</span><strong>−₱<span id="checkoutDiscount">0.00</span></strong>
+            </div>
+            <div class="checkout-total checkout-grand">
+              <span>Total to pay</span><strong>₱<span id="checkoutGrandTotal">0.00</span></strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-green" id="orderSubmitButton">Continue to Payment</button>
+        </form>
+
+      </section>
+
+      <div class="modal" id="modal">
+        <div class="modal-inner">
+          <h3>🧾 Order Status</h3>
+          <div id="status"></div>
+          <button class="modal-close" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+
+      <div class="modal" id="confirmationModal">
+        <div class="modal-inner">
+          <h3>☕ Pickup Order Confirmed</h3>
+          <p id="confirmationMessage"></p>
+          <div class="email-preview">
+            <strong>Order confirmation</strong>
+            <p id="emailPreview"></p>
+          </div>
+          <button class="modal-close" onclick="closeConfirmation()">Done</button>
+        </div>
+      </div>
+
+      <div class="modal" id="payModal">
+        <div class="modal-inner pay-box">
+          <div class="pay-head" id="payHead">
+            <strong id="payBrand">GCash</strong>
+            <span class="sandbox-badge">SANDBOX</span>
+          </div>
+
+          <div id="payStepAuth">
+            <p class="pay-amount">₱<span id="payAmount">0.00</span></p>
+            <p class="pay-meta">Paying Kalakayak Coffee · Ref <span id="payRef"></span></p>
+            <p class="pay-meta" id="payAccount"></p>
+            <label for="payOtp" class="pay-label" id="payOtpLabel">Authentication code</label>
+            <input id="payOtp" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6-digit code">
+            <small class="demo-hint">Test mode — <b>123456</b> approves the payment, <b>000000</b> simulates insufficient balance. No real money moves.</small>
+            <button type="button" class="btn-green" id="payConfirmBtn" onclick="submitSandboxPayment()">Pay</button>
+            <button type="button" class="modal-close" onclick="cancelSandboxPayment()">Cancel</button>
+          </div>
+
+          <div id="payStepBusy" hidden>
+            <div class="pay-spinner"></div>
+            <p class="pay-meta" style="text-align:center">Processing your payment…</p>
+          </div>
+
+          <div id="payStepResult" hidden>
+            <div class="pay-result-icon" id="payResultIcon">✓</div>
+            <h3 id="payResultTitle" style="text-align:center"></h3>
+            <p class="pay-meta" id="payResultMsg" style="text-align:center"></p>
+            <button type="button" class="btn-green" id="payResultBtn" onclick="closePayResult()">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="termsModal">
+        <div class="modal-inner">
+          <h3>Terms and Conditions</h3>
+          <p>Orders are for pickup at the selected time. Please show your order reference when collecting your drinks. Unclaimed orders expire at the end of the same business day (11:59 PM local time) and may be marked expired.</p>
+          <button class="modal-close" onclick="closeTerms()">Got it</button>
+        </div>
+      </div>
+
+      <div class="modal" id="policyModal">
+        <div class="modal-inner">
+          <h3>Privacy Policy</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted);line-height:1.6;margin-bottom:16px;">
+            Your personal information, including name, phone number, and email address, is collected solely for the
+            purpose of processing your order. We do not sell, share, or disclose your data to third parties. Data is
+            stored securely and deleted after order fulfillment.
+          </p>
+          <button class="modal-close" onclick="closePolicy()">Got it</button>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- about -->
+    <div class="about" id="about">
+
+
+      <section class="origin">
+        <div class="origin-img-wrap">
+          <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg" alt="Kalakayak Café interior">
+          <div class="origin-img-badge">
+            <div class="est">Est. Siargao</div>
+            <strong>Now Brewing in Quezon City</strong>
+          </div>
+        </div>
+        <div class="origin-text">
+          <h2>Where It All Began</h2>
+          <p>Kalakayak Coffee was born on the shores of Siargao in 2019, where our founders discovered a love for slow
+            mornings, good waves, and even better coffee. What started as a beachside cart quickly grew into a community
+            of people who believe every sip should feel like a vacation.</p>
+          <p>We source our beans directly from local farmers, roast them in small batches, and serve every cup with the
+            same laid-back spirit of the island. Now, we're bringing that energy to the heart of Quezon City — one pour
+            at a time.</p>
+        </div>
+      </section>
+
+
+      <section>
+        <div class="team-section">
+          <div class="team-header">
+            <span class="eyebrow">The People Behind the Drinks </span>
+            <h2>Meet the Team</h2>
+          </div>
+          <div class="team-grid">
+            <div class="team-card">
+              <img class="team-avatar" src="josh.jpeg"
+                alt="Founder">
+              <h3>Joshua Nathaniel Antazo</h3>
+              <div class="role">Founder & Head Barista</div>
+              <p>Surfer, coffee obsessive, and the person who convinced everyone that Siargao needed a proper flat
+                white. Still makes every espresso by hand.</p>
+            </div>
+            <div class="team-card">
+              <img class="team-avatar" src="lloyd.jpeg"
+                alt="Co-Founder">
+              <h3>Lloyd Henry De Guzman</h3>
+              <div class="role">Co-Founder & Chef</div>
+              <p>Grew up cooking for family in Cebu and now brings that same warmth to every dish on the menu.
+                Responsible for our legendary banana bread.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="hours-values">
+        <div class="hours-values-inner">
+
+          <div class="hours-col">
+            <span class="eyebrow">We're Open</span>
+            <h2>Opening Hours</h2>
+            <div class="hours-row" data-day="Monday"><span class="day">Monday</span><span>7:00 AM – 9:00 PM</span></div>
+            <div class="hours-row" data-day="Tuesday"><span class="day">Tuesday</span><span>7:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-row" data-day="Wednesday"><span class="day">Wednesday</span><span>7:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-row" data-day="Thursday"><span class="day">Thursday</span><span>7:00 AM – 10:00 PM</span>
+            </div>
+            <div class="hours-row" data-day="Friday"><span class="day">Friday</span><span>7:00 AM – 11:00 PM</span>
+            </div>
+            <div class="hours-row" data-day="Saturday"><span class="day">Saturday</span><span>8:00 AM – 11:00 PM</span>
+            </div>
+            <div class="hours-row" data-day="Sunday"><span class="day">Sunday</span><span>8:00 AM – 8:00 PM</span></div>
+            <div class="hours-notice hours-notice--light">
+              <span>⏰</span>
+              <span>Holiday hours may vary. Follow us on Instagram <a href="#">@kalakayakcoffee</a> for updates.</span>
+            </div>
+          </div>
+
+          <div class="values-col">
+            <span class="eyebrow">What We Stand For</span>
+            <h2>Our Values</h2>
+            <div class="value-card">
+              <div class="value-icon">🌿</div>
+              <div>
+                <h4>Locally Sourced</h4>
+                <p>We partner directly with Philippine coffee farmers — from Benguet to Bukidnon — so your cup supports
+                  the people who grew it.</p>
+              </div>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">🤍</div>
+              <div>
+                <h4>Made with Passion</h4>
+                <p>Every drink is hand-crafted to order. We pull each espresso shot by hand and dial in the grind fresh
+                  every morning.</p>
+              </div>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">🏘️</div>
+              <div>
+                <h4>Community First</h4>
+                <p>From open-mic nights to local market collabs, we believe a café is more than coffee — it's a
+                  gathering place.</p>
+              </div>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">🌊</div>
+              <div>
+                <h4>Island Spirit</h4>
+                <p>No rush, no noise. We want every visit to feel like you've stepped off the boat in Siargao — slow,
+                  warm, and easy.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+    </div>
+
+
+    <!-- contact -->
+    <div class="contact" id="contact">
+      <div class="contact-hero">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you. Drop by, give us a ring, or slide into our DMs — we're always around.</p>
+      </div>
+
+      <div class="contact-grid">
+
+
+        <div>
+          <p class="col-header">Contact Information</p>
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-icon">📍</div>
+              <div class="info-text"><label>Find Us</label><span>123 Katipunan Ave, Loyola Heights, Quezon City</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">📞</div>
+              <div class="info-text"><label>Call Us</label><span>+63 917 123 4567</span></div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">✉️</div>
+              <div class="info-text"><label>Email Us</label><span>kalakayakcoffee@gmail.com</span></div>
+            </div>
+          </div>
+          <div class="social-box">
+            <h4>Follow Us</h4>
+            <a class="social-row" href="#">
+              <div class="social-icon">📷</div>
+              <div class="social-info"><strong>Instagram</strong><span>@kalakayakcoffee</span></div>
+            </a>
+            <a class="social-row" href="#">
+              <div class="social-icon">👤</div>
+              <div class="social-info"><strong>Facebook</strong><span>Kalakayak Coffee</span></div>
+            </a>
+            <a class="social-row" href="#">
+              <div class="social-icon">🎵</div>
+              <div class="social-info"><strong>TikTok</strong><span>@kalakayakcoffee</span></div>
+            </a>
+          </div>
+        </div>
+
+
+        <div>
+          <p class="col-header">Operating Hours</p>
+          <div class="hours-row" data-day="Monday"><span class="day">Monday</span><span class="time">7:00 AM – 9:00
+              PM</span></div>
+          <div class="hours-row" data-day="Tuesday"><span class="day">Tuesday</span><span class="time">7:00 AM – 9:00
+              PM</span></div>
+          <div class="hours-row" data-day="Wednesday"><span class="day">Wednesday</span><span class="time">7:00 AM –
+              9:00 PM</span></div>
+          <div class="hours-row" data-day="Thursday"><span class="day">Thursday</span><span class="time">7:00 AM – 10:00
+              PM</span></div>
+          <div class="hours-row" data-day="Friday"><span class="day">Friday</span><span class="time">7:00 AM – 11:00
+              PM</span></div>
+          <div class="hours-row" data-day="Saturday"><span class="day">Saturday</span><span class="time">8:00 AM – 11:00
+              PM</span></div>
+          <div class="hours-row" data-day="Sunday"><span class="day">Sunday</span><span class="time">8:00 AM – 8:00
+              PM</span></div>
+          <div class="hours-notice hours-notice--dark" style="margin-top:16px;">
+            <span class="notice-icon">⏰</span>
+            <span>Holiday hours may vary. Follow us on Instagram <a href="#">@kalakayakcoffee</a> for the latest
+              updates.</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="col-header">Where to Find Us</p>
+          <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.1!2d121.0773!3d14.6507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7a1a5bfffff%3A0x1!2sKatipunan+Ave%2C+Quezon+City!5e0!3m2!1sen!2sph!4v1"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <a class="map-open-link" href="https://maps.google.com/?q=Katipunan+Ave+Quezon+City" target="_blank">Open in
+              Maps ↗</a>
+          </div>
+          <div class="visit-card">
+            <img src="https://images.pexels.com/photos/1571800/pexels-photo-1571800.jpeg" alt="Café exterior">
+            <div class="visit-card-text">
+              <div class="visit-label">Visit Us</div>
+              <strong>Katipunan Ave, QC</strong>
+            </div>
+          </div>
+          <div class="parking-card">
+            <div class="parking-icon">🚲</div>
+            <div>
+              <strong>Parking Available</strong>
+              <span>Street parking and nearby lots available along Katipunan Ave.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="footer-brand-icon">☕</div>
+            <span class="footer-brand-name">KALAKAYAK COFFEE</span>
+          </div>
+          <p class="footer-tagline">
+            Island-inspired coffee crafted with love. Born in Siargao, brewed fresh in Quezon City. <br> Subscribe to receive early news on our latest items!
+          </p>
+          <div class="footer-email-row">
+            <input type="email" placeholder="Enter your email" aria-label="Email Address" />
+            <button type="button">Subscribe</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#home">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
+          <a href="#order">Order Online</a>
+          <a href="employee-portal.html">Employee Portal</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <div class="footer-contact-item">
+            <span>📍</span> 123 Katipunan Ave, Quezon City
+          </div>
+          <div class="footer-contact-item">
+            <span>📞</span> +63 917 123 4567
+          </div>
+          <div class="footer-contact-item">
+            <span>✉️</span> kalakayakcoffe@gmail.com
+          </div>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-btn" aria-label="Instagram">📷</a>
+            <a href="#" class="footer-social-btn" aria-label="Facebook">👤</a>
+            <a href="#" class="footer-social-btn" aria-label="TikTok">ꚠ</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Kalakayak Coffee. All rights reserved.</p>
+        <p>Ride the Wave, Sip the Moment.</p>
+      </div>
+    </footer>
+
+
+    <script>
+      const money = amount => Number(amount || 0).toFixed(2);
+      let orderTotal = 0;
+      let cart = [];
+      let orders = JSON.parse(localStorage.getItem('kalakayakOrders') || '[]');
+      let products = JSON.parse(localStorage.getItem('kalakayakProducts') || 'null') || [
+        {name:'Americano', price:130, description:'Bold espresso with water.', available:true},
+        {name:'Cafe Latte', price:130, description:'Espresso blended with steamed milk.', available:true},
+        {name:'Bombon', price:130, description:'Espresso with sweet condensed milk.', available:true},
+        {name:'Cafe Mocha', price:130, description:'Chocolate, espresso, and milk.', available:true},
+        {name:'Spanish Latte', price:140, description:'Espresso with creamy sweet milk.', available:true},
+        {name:'French Vanilla', price:140, description:'Vanilla-flavored coffee.', available:true},
+        {name:'Salted Caramel', price:140, description:'Coffee with salted caramel.', available:true},
+        {name:'Thai Coffee', price:160, description:'Rich Thai-style coffee.', available:true},
+        {name:'Viet Coffee', price:140, description:'Strong Vietnamese-style coffee.', available:true},
+        {name:'Earl Grey Latte', price:140, description:'Earl Grey tea with milk.', available:true},
+        {name:'Thai Red Tea', price:140, description:'Sweet Thai red tea.', available:true},
+        {name:'Iced Cappuccino', price:155, description:'Chilled espresso and milk foam.', available:true},
+        {name:'Greek Frappe', price:155, description:'Blended iced coffee.', available:true},
+        {name:'Dalgona', price:155, description:'Whipped coffee over milk.', available:true},
+        {name:'Milk Tea', price:155, description:'Tea with milk.', available:true},
+        {name:'Strawberry Green Tea', price:155, description:'Green tea with strawberry.', available:true},
+        {name:'Thai Iced Tea', price:155, description:'Thai tea served over ice.', available:true},
+        {name:'Passionfruit Green Tea', price:155, description:'Green tea with passionfruit.', available:true},
+        {name:'Fruit Soda', price:70, description:'Refreshing fruit soda.', available:true},
+        {name:'Fruit Milk', price:100, description:'Fruit-flavored milk.', available:true},
+        {name:'Earl Grey', price:120, description:'Classic Earl Grey tea.', available:true},
+        {name:'Thai Pink', price:100, description:'Sweet Thai pink milk.', available:true},
+        {name:'Cream Soda Milk', price:100, description:'Cream soda-inspired milk drink.', available:true},
+        {name:'Chocolate Milk', price:120, description:'Chocolate milk.', available:true}
+      ];
+      let currentStaff = null;
+      const persistOrders = () => localStorage.setItem('kalakayakOrders', JSON.stringify(orders));
+      const persistProducts = () => localStorage.setItem('kalakayakProducts', JSON.stringify(products));
+
+      function refreshPickupTimes() {
+        const select = document.getElementById('pickupTime');
+        if (!select) return;
+        const previousValue = select.value;
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Manila',
+          weekday: 'long',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23'
+        }).formatToParts(now);
+        const getPart = type =>
+          parts.find(part => part.type === type).value;
+        const today = getPart('weekday');
+        const currentMinutes =
+          Number(getPart('hour')) * 60 +
+          Number(getPart('minute'));
+        const operatingHours = {
+          Monday:    {open: 7 * 60, close: 21 * 60},
+          Tuesday:   {open: 7 * 60, close: 21 * 60},
+          Wednesday: {open: 7 * 60, close: 21 * 60},
+          Thursday:  {open: 7 * 60, close: 22 * 60},
+          Friday:    {open: 7 * 60, close: 23 * 60},
+          Saturday:  {open: 8 * 60, close: 23 * 60},
+          Sunday:    {open: 8 * 60, close: 20 * 60},
+        };
+        const hours = operatingHours[today];
+        const preparationMinutes = 20;
+        const slotInterval = 30;
+        select.replaceChildren(
+          new Option('Select Time...', '')
+        );
+        let pickupMinutes = Math.ceil((currentMinutes + preparationMinutes) / slotInterval) * slotInterval;
+        pickupMinutes = Math.max(pickupMinutes, Math.ceil(hours.open / slotInterval) * slotInterval);
+        for (let minutes = pickupMinutes; minutes < hours.close; minutes += slotInterval) {
+          const hour24 = Math.floor(minutes / 60);
+          const minute = minutes % 60;
+          const period = hour24 >= 12 ? 'pm' : 'am';
+          const hour12 = hour24 % 12 || 12;
+          const label = `${hour12}:${String(minute).padStart(2, '0')} ` + period.toUpperCase();
+          const value = `${hour12}:${String(minute).padStart(2, '0')} ` + period;
+          select.add(new Option(label, value));
+        }
+        if (previousValue && [...select.options].some(option => option.value === previousValue)) {
+          select.value = previousValue;
+        } else {
+          select.value = '';
+        }
+      }
+      function highlightToday() {
+        const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        const today = dayNames[new Date().getDay()];
+        document.querySelectorAll('.hours-row').forEach(row => {
+          const isToday = row.getAttribute('data-day') === today;
+          row.classList.toggle('today', isToday);
+          const dayEl = row.querySelector('.day');
+          if (!dayEl) return;
+          const old = dayEl.querySelector('.today-badge');
+          if (old) old.remove();
+          if (isToday) {
+            const badge = document.createElement('span');
+            badge.className = 'today-badge';
+            badge.textContent = 'Today';
+            dayEl.prepend(badge);
+          }
+        });
+      }
+      function filterMenu(cat, btn) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        const map = {espresso:'menu-espresso', cold:'menu-cold', 'non-coffee':'menu-non-coffee'};
+        if (cat === 'all') Object.values(map).forEach(id => { const el=document.getElementById(id); if(el) el.style.display='block'; });
+        else Object.entries(map).forEach(([key,id]) => { const el=document.getElementById(id); if(el) el.style.display=key===cat?'block':'none'; });
+      }
+      function showToast(name) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = name + ' added to cart ✓';
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2200);
+      }
+      function renderCart() {
+        const list = document.getElementById('list');
+        if (!list) return;
+        list.innerHTML = '';
+        orderTotal = 0;
+        cart.forEach((item,index) => {
+          const sub = item.price * item.qty;
+          orderTotal += sub;
+          const li = document.createElement('li');
+          const label = document.createElement('span');
+          label.textContent = `${item.qty}× ${item.name}`;
+          const controls = document.createElement('span');
+          controls.className = 'cart-item-controls';
+          controls.append(`₱${money(sub)} `);
+          const remove = document.createElement('button');
+          remove.type = 'button'; remove.textContent = '✕'; remove.setAttribute('aria-label','Remove '+item.name);
+          remove.addEventListener('click', () => removeItem(index));
+          controls.appendChild(remove); li.append(label,controls); list.appendChild(li);
+        });
+        document.getElementById('total').textContent = money(orderTotal);
+        document.getElementById('totalRow').style.display = cart.length ? 'block' : 'none';
+        updateCheckoutTotal();
+      }
+      function addDrink() {
+        const select = document.getElementById('drink');
+        if (!select.value) return alert('Please select an item first.');
+        const [name,price] = select.value.split('|');
+        const qty = Math.min(10, Math.max(1, parseInt(document.getElementById('qty').value,10)||1));
+        const inventory = products.find(p => p.name.toLowerCase() === name.toLowerCase());
+        if (inventory && !inventory.available) return alert('Sorry, this item is currently out of stock.');
+        cart.push({name,price:Number(price),qty});
+        renderCart(); showToast(name);
+      }
+      function addToCart(name, qty = 1) {
+        const product = products.find(p => p.name.toLowerCase() === name.toLowerCase());
+        if (!product) return alert('Sorry, this item is not available.');
+        if (!product.available) return alert('Sorry, this item is currently out of stock.');
+        const existing = cart.find(item => item.name === product.name);
+        if (existing) {
+          existing.qty = Math.min(10, existing.qty + qty);
+        } else {
+          cart.push({ name: product.name, price: Number(product.price), qty });
+        }
+        renderCart();
+        showToast(product.name);
+      }
+      function removeItem(index) { cart.splice(index,1); renderCart(); }
+      function renderProductOptions() {
+        const select = document.getElementById('drink');
+        if (!select) return;
+        const selected = select.value;
+        select.innerHTML = '<option value="">Choose a drink...</option>';
+        products.forEach(product => {
+          const option = document.createElement('option');
+          option.value = `${product.name}|${product.price}`;
+          option.textContent = `${product.name} — ₱${product.price}${product.available ? '' : ' (Out of stock)'}`;
+          option.disabled = !product.available;
+          select.appendChild(option);
+        });
+        if ([...select.options].some(option => option.value === selected && !option.disabled)) select.value = selected;
+      }
+
+      function updateCheckoutTotal() {
+        const discountType = document.getElementById('discountType')?.value || 'none';
+        const discount = discountType === 'none' ? 0 : orderTotal * 0.20;
+
+        // Show the ID field only for PWD / Senior
+        const needsId = discountType === 'pwd' || discountType === 'senior';
+        const idGroup = document.getElementById('discountIdGroup');
+        const idInput = document.getElementById('discountId');
+        if (idGroup) idGroup.style.display = needsId ? 'block' : 'none';
+        if (idInput) {
+          idInput.required = needsId;
+          if (!needsId) idInput.value = '';
+        }
+
+        const subtotalEl = document.getElementById('checkoutSubtotal');
+        if (subtotalEl) subtotalEl.textContent = money(orderTotal);
+        const discountEl = document.getElementById('checkoutDiscount');
+        if (discountEl) discountEl.textContent = money(discount);
+        const grandEl = document.getElementById('checkoutGrandTotal');
+        if (grandEl) grandEl.textContent = money(Math.max(0, orderTotal - discount));
+      }
+
+      function togglePaymentFields() {
+        const method = document.getElementById('paymentMethod').value;
+        const isWallet = method === 'gcash' || method === 'maya';
+
+        document.getElementById('walletFields').hidden = !isWallet;
+        document.getElementById('bankFields').hidden = method !== 'bank';
+        document.getElementById('cardFields').hidden = method !== 'card';
+
+        const setReq = (id, on) => {
+          const el = document.getElementById(id);
+          if (el) el.required = on;
+        };
+        setReq('walletNumber', isWallet);
+        setReq('bankName', method === 'bank');
+        ['cardName', 'cardNumber', 'cardExpiry', 'cardCvv'].forEach(id => setReq(id, method === 'card'));
+      }
+
+      function confirmOrder(event) {
+        if (event) event.preventDefault();
+        refreshPickupTimes();
+
+        const form = document.getElementById('orderForm');
+        if (!form.reportValidity()) return false;
+
+        // Auto-add selected drink if cart is currently empty
+        const select = document.getElementById('drink');
+        if (cart.length === 0 && select && select.value) {
+          addDrink();
+        }
+
+        if (cart.length === 0) {
+          alert('Your cart is empty. Please select an item or click "+ Add to Cart".');
+          return false;
+        }
+
+        const paymentPanel = document.getElementById('paymentPanel');
+        if (paymentPanel.hidden) {
+          paymentPanel.hidden = false;
+          document.getElementById('paymentMethod').required = true;
+          document.getElementById('orderSubmitButton').textContent = 'Confirm & Submit Order';
+          paymentPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          updateCheckoutTotal();
+          return false; // User must click again to submit after choosing payment
+        }
+
+        const method = document.getElementById('paymentMethod').value;
+        if (!method) {
+          alert('Please choose a payment method.');
+          return false;
+        }
+
+        if (method === 'card') {
+          const digits = document.getElementById('cardNumber').value.replace(/\D/g, '');
+          if (digits.length < 12) {
+            alert('Please enter a valid card number.');
+            return false;
+          }
+        }
+
+        // Serialize cart and submit form to security.php
+        document.getElementById('cartDataInput').value = JSON.stringify(cart);
+        form.submit();
+      }
+      function openModal() { document.getElementById('modal')?.classList.add('open'); }
+      function closeModal() { document.getElementById('modal')?.classList.remove('open'); }
+      function openPolicy() { document.getElementById('policyModal')?.classList.add('open'); }
+      function closePolicy() { document.getElementById('policyModal')?.classList.remove('open'); }
+      function openTerms() { document.getElementById('termsModal')?.classList.add('open'); }
+      function closeTerms() { document.getElementById('termsModal')?.classList.remove('open'); }
+      function closeConfirmation() { document.getElementById('confirmationModal')?.classList.remove('open'); }
+
+      function expireOldOrders() {
+        const now = Date.now();
+        orders.forEach(order => {
+          if (order.status !== 'Fulfilled' && order.status !== 'Expired' && new Date(order.expiresAt).getTime() < now) order.status='Expired';
+        });
+        persistOrders();
+      }
+      function showAdminPortal() { window.location.href = 'employee-portal.html'; }
+      function escapeHTML(value) {
+        return String(value??'').replace(/[&<>"']/g, char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      }
+      window.addEventListener('click', e => {
+        if (e.target.classList.contains('modal')) e.target.classList.remove('open');
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        highlightToday(); refreshPickupTimes(); expireOldOrders(); renderProductOptions(); renderCart();
+        window.setInterval(refreshPickupTimes, 60000);
+        document.getElementById('paymentMethod').required = false;
+        togglePaymentFields();
+      });
+    </script>
+</body>
+
+</html>
